@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="logo">
+            <i class="fas fa-book-open"></i>
+        </div>
+        <nav class="nav-menu">
+            <a href="#" class="nav-item active" data-page="home">
+                <i class="fas fa-home"></i>
+            </a>
+            <a href="#" class="nav-item" data-page="search">
+                <i class="fas fa-search"></i>
+            </a>
+            <a href="#" class="nav-item" data-page="categories">
+                <i class="fas fa-th-large"></i>
+            </a>
+            <a href="#" class="nav-item" data-page="admin">
+                <i class="fas fa-user-shield"></i>
+            </a>
+            <a href="#" class="nav-item" data-page="settings">
+                <i class="fas fa-cog"></i>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="homeSearch" class="search-input" placeholder="Search for books, authors, or genres...">
+            </div>
+
+            <!-- Featured Book -->
+            <div class="featured-book" id="featuredBook">
+                <div class="book-info">
+                    <h1 class="book-title">Origin</h1>
+                    <div class="book-meta">
+                        <span>By <strong>Dan Brown</strong></span>
+                        <span>Read by <strong>Paul Michael</strong></span>
+                    </div>
+                    <div class="book-stats">
+                        <span><i class="fas fa-star"></i> 4.5</span>
+                        <span><i class="fas fa-clock"></i> 18 hrs 10 mins</span>
+                    </div>
+                    <p class="book-description">
+                        Origin is a 2017 mystery thriller novel by American author Dan Brown and the fifth 
+                        installment in his Robert Langdon series, following Angels & Demons, The Da Vinci 
+                        Code, The Lost Symbol, and Inferno. The book was released on October 3, 2017 by 
+                        Doubleday.
+                    </p>
+                    <div class="book-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-play"></i> LISTEN NOW
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-heart"></i> ADD TO WISHLIST
+                        </button>
+                    </div>
+                </div>
+                <div class="book-cover">
+                    <img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1494442469i/32283133.jpg" alt="Origin by Dan Brown">
+                </div>
+            </div>
+
+            <!-- Similar Books Section -->
+            <div class="section">
+                <h2 class="section-title">MORE SIMILAR BOOKS</h2>
+                <div class="books-grid" id="similarBooks">
+                    <!-- Books will be dynamically loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Page -->
+        <section id="search" class="page">
+            <h1 class="page-title">Search Library</h1>
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="mainSearch" class="search-input" placeholder="Search for books, authors, or genres...">
+            </div>
+            <div class="search-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="books">Books</button>
+                <button class="filter-btn" data-filter="authors">Authors</button>
+                <button class="filter-btn" data-filter="genres">Genres</button>
+            </div>
+            <div class="search-results" id="searchResults">
+                <!-- Search results will appear here -->
+            </div>
+        </section>
+
+        <!-- Categories Page -->
+        <section id="categories" class="page">
+            <h1 class="page-title">Categories</h1>
+            <div class="categories-grid" id="categoriesGrid">
+                <!-- Categories will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Admin Page -->
+        <section id="admin" class="page">
+            <h1 class="page-title">Admin Panel</h1>
+            
+            <!-- Login Form (shown when not authenticated) -->
+            <div id="adminLogin" class="admin-login">
+                <div class="login-card">
+                    <h2>Admin Login</h2>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="username">Username</label>
+                            <input type="text" id="username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Login</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Admin Dashboard (shown when authenticated) -->
+            <div id="adminDashboard" class="admin-dashboard" style="display: none;">
+                <div class="admin-header">
+                    <h2>Library Management</h2>
+                    <button class="btn btn-danger" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+
+                <div class="admin-tabs">
+                    <button class="tab-btn active" data-tab="books">Manage Books</button>
+                    <button class="tab-btn" data-tab="members">Manage Members</button>
+                    <button class="tab-btn" data-tab="issued">Issued Books</button>
+                    <button class="tab-btn" data-tab="analytics">Analytics</button>
+                </div>
+
+                <!-- Manage Books Tab -->
+                <div id="booksTab" class="tab-content active">
+                    <div class="tab-header">
+                        <h3>Books Inventory</h3>
+                        <button class="btn btn-primary" id="addBookBtn">
+                            <i class="fas fa-plus"></i> Add New Book
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Title</th>
+                                    <th>Author</th>
+                                    <th>Genre</th>
+                                    <th>Available</th>
+                                    <th>Total</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="booksTableBody">
+                                <!-- Books data will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Manage Members Tab -->
+                <div id="membersTab" class="tab-content">
+                    <div class="tab-header">
+                        <h3>Library Members</h3>
+                        <button class="btn btn-primary" id="addMemberBtn">
+                            <i class="fas fa-user-plus"></i> Add New Member
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Member ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Books Issued</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="membersTableBody">
+                                <!-- Members data will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Issued Books Tab -->
+                <div id="issuedTab" class="tab-content">
+                    <div class="tab-header">
+                        <h3>Issued Books</h3>
+                        <button class="btn btn-primary" id="issueBookBtn">
+                            <i class="fas fa-book"></i> Issue New Book
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Issue ID</th>
+                                    <th>Book Title</th>
+                                    <th>Member Name</th>
+                                    <th>Issue Date</th>
+                                    <th>Due Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="issuedTableBody">
+                                <!-- Issued books data will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Analytics Tab -->
+                <div id="analyticsTab" class="tab-content">
+                    <h3>Library Analytics</h3>
+                    <div class="analytics-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-book"></i>
+                            <div class="stat-info">
+                                <h4>Total Books</h4>
+                                <p class="stat-number" id="totalBooks">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-users"></i>
+                            <div class="stat-info">
+                                <h4>Total Members</h4>
+                                <p class="stat-number" id="totalMembers">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-book-open"></i>
+                            <div class="stat-info">
+                                <h4>Books Issued</h4>
+                                <p class="stat-number" id="booksIssued">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-clock"></i>
+                            <div class="stat-info">
+                                <h4>Overdue Books</h4>
+                                <p class="stat-number" id="overdueBooks">0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings Page -->
+        <section id="settings" class="page">
+            <h1 class="page-title">Settings</h1>
+            <div class="settings-container">
+                <div class="settings-section">
+                    <h3>General Settings</h3>
+                    <div class="setting-item">
+                        <label>Library Name</label>
+                        <input type="text" value="Central Library" class="setting-input">
+                    </div>
+                    <div class="setting-item">
+                        <label>Books Per Page</label>
+                        <select class="setting-input">
+                            <option>10</option>
+                            <option>20</option>
+                            <option selected>30</option>
+                            <option>50</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Add/Edit Book -->
+    <div id="bookModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">Add New Book</h2>
+            <form id="bookForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bookTitle">Title *</label>
+                        <input type="text" id="bookTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookAuthor">Author *</label>
+                        <input type="text" id="bookAuthor" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bookGenre">Genre *</label>
+                        <input type="text" id="bookGenre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookISBN">ISBN</label>
+                        <input type="text" id="bookISBN">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bookTotal">Total Copies *</label>
+                        <input type="number" id="bookTotal" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookAvailable">Available Copies *</label>
+                        <input type="number" id="bookAvailable" min="0" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="bookDescription">Description</label>
+                    <textarea id="bookDescription" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="bookCover">Cover Image URL</label>
+                    <input type="url" id="bookCover">
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">Save Book</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('bookModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Add/Edit Member -->
+    <div id="memberModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="memberModalTitle">Add New Member</h2>
+            <form id="memberForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="memberName">Full Name *</label>
+                        <input type="text" id="memberName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="memberEmail">Email *</label>
+                        <input type="email" id="memberEmail" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="memberPhone">Phone *</label>
+                        <input type="tel" id="memberPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="memberStatus">Status</label>
+                        <select id="memberStatus">
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="memberAddress">Address</label>
+                    <textarea id="memberAddress" rows="2"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">Save Member</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('memberModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Issue Book -->
+    <div id="issueModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Issue Book</h2>
+            <form id="issueForm">
+                <div class="form-group">
+                    <label for="issueBook">Select Book *</label>
+                    <select id="issueBook" required>
+                        <option value="">Choose a book...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="issueMember">Select Member *</label>
+                    <select id="issueMember" required>
+                        <option value="">Choose a member...</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="issueDate">Issue Date *</label>
+                        <input type="date" id="issueDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dueDate">Due Date *</label>
+                        <input type="date" id="dueDate" required>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">Issue Book</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('issueModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
